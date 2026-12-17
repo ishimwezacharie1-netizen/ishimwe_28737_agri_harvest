@@ -63,6 +63,19 @@ The raw dataset is the Kaggle **Crop Yield Prediction Dataset** by Rishi Patel. 
 13. Run tests and view the audit log.
 14. Start Streamlit with the commands in [innovation/README.md](innovation/README.md).
 
+## Remaining Evidence
+
+- Create the restricted application role with
+  [database/security/01_create_restricted_user.sql](database/security/01_create_restricted_user.sql).
+- Run [database/security/02_restricted_access_test.sql](database/security/02_restricted_access_test.sql)
+  as `agri_app`.
+- Run [queries/sql_injection_test.sql](queries/sql_injection_test.sql) and save
+  the bound-value result.
+- Run [database/performance/01_trace_setup.sql](database/performance/01_trace_setup.sql)
+  and follow [database/performance/02_tkprof_guide.md](database/performance/02_tkprof_guide.md).
+- Capture the live dashboard and final presentation evidence in
+  [screenshoot/Phase 07 - Documentation and Presentation/](screenshoot/Phase%2007%20-%20Documentation%20and%20Presentation/).
+
 ## Security
 
 - Oracle constraints reject negative measurements and invalid years.

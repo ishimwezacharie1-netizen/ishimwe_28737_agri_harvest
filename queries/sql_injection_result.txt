@@ -1,0 +1,14 @@
+Bind-variable SQL-injection runtime result
+
+Malicious filter:
+Wheat' OR 1=1 --
+
+MATCHING_ROWS
+-------------
+0
+
+ALL_ROWS
+----------
+13130
+
+Conclusion: the injected text was treated as data and matched no rows.

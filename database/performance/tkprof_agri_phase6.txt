@@ -1,0 +1,339 @@
+
+TKPROF: Release 21.0.0.0.0 - Development on Thu Dec 17 15:37:07 2026
+
+Copyright (c) 1982, 2021, Oracle and/or its affiliates.  All rights reserved.
+
+Trace file: C:\app\3\product\21c\diag\rdbms\xe\xe\trace\xe_ora_32220_AGRI_PHASE6.trc
+Sort options: prscpu  fchela  exeela  
+********************************************************************************
+count    = number of times OCI procedure was executed
+cpu      = cpu time in seconds executing 
+elapsed  = elapsed time in seconds executing
+disk     = number of physical reads of buffers from disk
+query    = number of buffers gotten for consistent read
+current  = number of buffers gotten in current mode (usually for update)
+rows     = number of rows processed by the fetch or execute call
+********************************************************************************
+
+SQL ID: 972a5b3shqbz8 Plan Hash: 2477199519
+
+SELECT /* AGRI_TEST_FILTERED */ a.area_name, c.crop_name, 
+  ROUND(AVG(h.yield_hg_ha),2) AS average_yield 
+FROM
+ zacharie_admin.harvest_observation h JOIN zacharie_admin.area a ON a.area_id=
+  h.area_id JOIN zacharie_admin.crop c ON c.crop_id=h.crop_id GROUP BY 
+  a.area_name,c.crop_name
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.02       0.02          0          0          1           0
+Execute      1      0.00       0.00          0          0          0           0
+Fetch       41      0.00       0.00          0         83          0         598
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total       43      0.02       0.02          0         83          1         598
+
+Misses in library cache during parse: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 108  
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+       598        598        598  HASH GROUP BY (cr=83 pr=0 pw=0 time=4181 us starts=1 cost=25 size=27170 card=715)
+     13130      13130      13130   HASH JOIN  (cr=83 pr=0 pw=0 time=2367 us starts=1 cost=24 size=498940 card=13130)
+       101        101        101    VIEW  index$_join$_002 (cr=8 pr=0 pw=0 time=466 us starts=1 cost=2 size=1313 card=101)
+       101        101        101     HASH JOIN  (cr=8 pr=0 pw=0 time=451 us starts=1)
+       101        101        101      INDEX FAST FULL SCAN PK_AREA (cr=4 pr=0 pw=0 time=144 us starts=1 cost=1 size=1313 card=101)(object id 75706)
+       101        101        101      INDEX FAST FULL SCAN UQ_AREA_NAME (cr=4 pr=0 pw=0 time=25 us starts=1 cost=1 size=1313 card=101)(object id 75707)
+     13130      13130      13130    HASH JOIN  (cr=75 pr=0 pw=0 time=1234 us starts=1 cost=21 size=328250 card=13130)
+        10         10         10     VIEW  index$_join$_004 (cr=8 pr=0 pw=0 time=99 us starts=1 cost=2 size=130 card=10)
+        10         10         10      HASH JOIN  (cr=8 pr=0 pw=0 time=95 us starts=1)
+        10         10         10       INDEX FAST FULL SCAN PK_CROP (cr=4 pr=0 pw=0 time=11 us starts=1 cost=1 size=130 card=10)(object id 75710)
+        10         10         10       INDEX FAST FULL SCAN UQ_CROP_NAME (cr=4 pr=0 pw=0 time=10 us starts=1 cost=1 size=130 card=10)(object id 75711)
+     13130      13130      13130     TABLE ACCESS FULL HARVEST_OBSERVATION (cr=67 pr=0 pw=0 time=472 us starts=1 cost=19 size=157560 card=13130)
+
+********************************************************************************
+
+SQL ID: 2syvqzbxp4k9z Plan Hash: 3866663607
+
+select u.name, o.name, a.interface_version#, o.obj#      
+from
+ association$ a, user$ u, obj$ o                     where a.obj# = :1        
+                                    and a.property = :2                       
+                 and a.statstype# = o.obj#                                and 
+  u.user# = o.owner#
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          0          0           0
+Fetch        1      0.00       0.00          0          1          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        3      0.01       0.00          0          1          0           0
+
+Misses in library cache during parse: 1
+Misses in library cache during execute: 1
+Optimizer mode: CHOOSE
+Parsing user id: SYS   (recursive depth: 2)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         0          0          0  HASH JOIN  (cr=1 pr=0 pw=0 time=74 us starts=1 cost=2 size=113 card=1)
+         0          0          0   NESTED LOOPS  (cr=1 pr=0 pw=0 time=60 us starts=1 cost=2 size=113 card=1)
+         0          0          0    STATISTICS COLLECTOR  (cr=1 pr=0 pw=0 time=58 us starts=1)
+         0          0          0     HASH JOIN  (cr=1 pr=0 pw=0 time=48 us starts=1 cost=1 size=95 card=1)
+         0          0          0      NESTED LOOPS  (cr=1 pr=0 pw=0 time=42 us starts=1 cost=1 size=95 card=1)
+         0          0          0       STATISTICS COLLECTOR  (cr=1 pr=0 pw=0 time=41 us starts=1)
+         0          0          0        TABLE ACCESS BY INDEX ROWID BATCHED ASSOCIATION$ (cr=1 pr=0 pw=0 time=18 us starts=1 cost=0 size=52 card=1)
+         0          0          0         INDEX RANGE SCAN ASSOC1 (cr=1 pr=0 pw=0 time=15 us starts=1 cost=0 size=0 card=1)(object id 672)
+         0          0          0       TABLE ACCESS BY INDEX ROWID BATCHED OBJ$ (cr=0 pr=0 pw=0 time=0 us starts=0 cost=1 size=43 card=1)
+         0          0          0        INDEX RANGE SCAN I_OBJ1 (cr=0 pr=0 pw=0 time=0 us starts=0 cost=1 size=0 card=1)(object id 36)
+         0          0          0      TABLE ACCESS FULL OBJ$ (cr=0 pr=0 pw=0 time=0 us starts=0 cost=1 size=43 card=1)
+         0          0          0    TABLE ACCESS CLUSTER USER$ (cr=0 pr=0 pw=0 time=0 us starts=0 cost=1 size=18 card=1)
+         0          0          0     INDEX UNIQUE SCAN I_USER# (cr=0 pr=0 pw=0 time=0 us starts=0 cost=0 size=0 card=1)(object id 11)
+         0          0          0   TABLE ACCESS FULL USER$ (cr=0 pr=0 pw=0 time=0 us starts=0 cost=1 size=18 card=1)
+
+********************************************************************************
+
+SQL ID: 3s5yavc64n5ga Plan Hash: 3287323898
+
+SELECT /* AGRI_TEST_NORMAL */ COUNT(*) 
+FROM
+ zacharie_admin.vw_harvest_detail
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          0          0           0
+Fetch        2      0.00       0.00          0         40          0           1
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        4      0.00       0.00          0         40          0           1
+
+Misses in library cache during parse: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 108  
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         1          1          1  SORT AGGREGATE (cr=40 pr=0 pw=0 time=2204 us starts=1)
+     13130      13130      13130   INDEX FAST FULL SCAN PK_HARVEST_OBSERVATION (cr=40 pr=0 pw=0 time=1575 us starts=1 cost=8 size=0 card=13130)(object id 75718)
+
+********************************************************************************
+
+SQL ID: gwj42q4g13ktg Plan Hash: 2584145072
+
+merge into sys.col_group_usage$ d using (select :1 obj#, :2 cols from dual) s 
+  on (d.obj# = s.obj# and d.cols = s.cols) when matched then update set 
+  d.timestamp = :3, d.flags = d.flags + :4 - bitand(d.flags, :4), 
+  d.cols_range = dbms_auto_index_internal.merge_cols_str(d.cols_range, :5) 
+  when not matched then insert (obj#, cols, timestamp, flags, cols_range) 
+  values (:1,:2,:3,:4,:5)
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          2          3           1
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        2      0.00       0.00          0          2          3           1
+
+Misses in library cache during parse: 1
+Misses in library cache during execute: 1
+Optimizer mode: CHOOSE
+Parsing user id: SYS   (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         0          0          0  MERGE  COL_GROUP_USAGE$ (cr=2 pr=0 pw=0 time=2439 us starts=1)
+         1          1          1   VIEW  (cr=2 pr=0 pw=0 time=39 us starts=1)
+         1          1          1    NESTED LOOPS OUTER (cr=2 pr=0 pw=0 time=38 us starts=1 cost=3 size=20 card=1)
+         1          1          1     FAST DUAL  (cr=0 pr=0 pw=0 time=1 us starts=1 cost=2 size=0 card=1)
+         1          1          1     TABLE ACCESS BY INDEX ROWID COL_GROUP_USAGE$ (cr=2 pr=0 pw=0 time=34 us starts=1 cost=1 size=20 card=1)
+         1          1          1      INDEX UNIQUE SCAN PK_COL_GROUP_USAGE$ (cr=1 pr=0 pw=0 time=25 us starts=1 cost=0 size=0 card=1)(object id 691)
+
+********************************************************************************
+
+SQL ID: 5ty7pv13y930m Plan Hash: 1347681019
+
+select count(*) 
+from
+ sys.col_group_usage$  where obj# = :1 and cols = :2 and trunc(sysdate) = 
+  trunc(timestamp) and bitand(flags, :3) = :3 and (cols_range is null and 
+  length(:4) = 0 or cols_range is not null and cols_range = 
+  dbms_auto_index_internal.merge_cols_str(cols_range, :4))
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          0          0           0
+Fetch        1      0.00       0.00          0          2          0           1
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        3      0.00       0.00          0          2          0           1
+
+Misses in library cache during parse: 1
+Misses in library cache during execute: 1
+Optimizer mode: CHOOSE
+Parsing user id: SYS   (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         1          1          1  SORT AGGREGATE (cr=2 pr=0 pw=0 time=34 us starts=1)
+         0          0          0   TABLE ACCESS BY INDEX ROWID COL_GROUP_USAGE$ (cr=2 pr=0 pw=0 time=21 us starts=1 cost=1 size=20 card=1)
+         1          1          1    INDEX UNIQUE SCAN PK_COL_GROUP_USAGE$ (cr=1 pr=0 pw=0 time=7 us starts=1 cost=0 size=0 card=1)(object id 691)
+
+********************************************************************************
+
+SQL ID: ftj9uawt4wwzb Plan Hash: 1884964958
+
+select condition 
+from
+ cdef$ where rowid=:1
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        8      0.00       0.00          0          0          0           0
+Execute      8      0.00       0.00          0          0          0           0
+Fetch        8      0.00       0.00          0         16          0           8
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total       24      0.00       0.00          0         16          0           8
+
+Misses in library cache during parse: 1
+Misses in library cache during execute: 1
+Optimizer mode: CHOOSE
+Parsing user id: SYS   (recursive depth: 1)
+Number of plan statistics captured: 3
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         1          1          1  TABLE ACCESS BY USER ROWID CDEF$ (cr=1 pr=0 pw=0 time=17 us starts=1 cost=1 size=15 card=1)
+
+********************************************************************************
+
+SQL ID: grwydz59pu6mc Plan Hash: 3684871272
+
+select text 
+from
+ view$ where rowid=:1
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          0          0           0
+Fetch        1      0.00       0.00          0          2          0           1
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        3      0.00       0.00          0          2          0           1
+
+Misses in library cache during parse: 1
+Misses in library cache during execute: 1
+Optimizer mode: CHOOSE
+Parsing user id: SYS   (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         1          1          1  TABLE ACCESS BY USER ROWID VIEW$ (cr=1 pr=0 pw=0 time=24 us starts=1 cost=1 size=15 card=1)
+
+********************************************************************************
+
+SQL ID: 2xyb5d6xg9srh Plan Hash: 2664560884
+
+select a.default_cpu_cost, a.default_io_cost             
+from
+ association$ a                                      where a.obj# = :1        
+                                    and a.property = :2
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          0          0           0
+Fetch        1      0.00       0.00          0          1          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        3      0.00       0.00          0          1          0           0
+
+Misses in library cache during parse: 1
+Misses in library cache during execute: 1
+Optimizer mode: CHOOSE
+Parsing user id: SYS   (recursive depth: 2)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         0          0          0  TABLE ACCESS BY INDEX ROWID BATCHED ASSOCIATION$ (cr=1 pr=0 pw=0 time=15 us starts=1 cost=0 size=52 card=1)
+         0          0          0   INDEX RANGE SCAN ASSOC1 (cr=1 pr=0 pw=0 time=14 us starts=1 cost=0 size=0 card=1)(object id 672)
+
+********************************************************************************
+
+SQL ID: 0pgs023t72bmb Plan Hash: 0
+
+ALTER SESSION SET SQL_TRACE = FALSE
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          0          0           0
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        2      0.00       0.00          0          0          0           0
+
+Misses in library cache during parse: 0
+Parsing user id: 108  
+
+
+
+********************************************************************************
+
+OVERALL TOTALS FOR ALL NON-RECURSIVE STATEMENTS
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        3      0.02       0.02          0          0          1           0
+Execute      3      0.00       0.00          0          0          0           0
+Fetch       43      0.00       0.00          0        123          0         599
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total       49      0.03       0.03          0        123          1         599
+
+Misses in library cache during parse: 2
+
+
+OVERALL TOTALS FOR ALL RECURSIVE STATEMENTS
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse       13      0.00       0.00          0          0          0           0
+Execute     13      0.02       0.01          0          2          3           1
+Fetch       12      0.00       0.00          0         22          0          10
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total       38      0.03       0.02          0         24          3          11
+
+Misses in library cache during parse: 6
+Misses in library cache during execute: 6
+
+    3  user  SQL statements in session.
+    8  internal SQL statements in session.
+   11  SQL statements in session.
+********************************************************************************
+Trace file: C:\app\3\product\21c\diag\rdbms\xe\xe\trace\xe_ora_32220_AGRI_PHASE6.trc
+Trace file compatibility: 12.2.0.0
+Sort options: prscpu  fchela  exeela  
+       1  session in tracefile.
+       3  user  SQL statements in trace file.
+       8  internal SQL statements in trace file.
+      11  SQL statements in trace file.
+       9  unique SQL statements in trace file.
+     224  lines in trace file.
+       0  elapsed seconds in trace file.
+
+

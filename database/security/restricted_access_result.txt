@@ -1,0 +1,14 @@
+Restricted-access runtime result
+
+VIEW_ROWS
+----------
+13130
+
+Direct INSERT INTO ZACHARIE_ADMIN.AREA:
+ORA-00942: table or view does not exist
+
+Direct DELETE FROM ZACHARIE_ADMIN.AUDIT_LOG:
+ORA-00942: table or view does not exist
+
+Conclusion: AGRI_APP can read the dashboard view but cannot access the
+controlled base tables or audit log.

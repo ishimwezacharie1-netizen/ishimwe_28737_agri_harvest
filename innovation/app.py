@@ -14,9 +14,9 @@ def get_connection():
 
 
 @st.cache_data(ttl=60)
-def fetch_all(query):
+def fetch_all(query, params=None):
     with get_connection() as connection:
-        return pd.read_sql(query, connection)
+        return pd.read_sql(query, connection, params=params)
 
 
 st.set_page_config(
@@ -50,10 +50,21 @@ try:
     area = st.selectbox("Area", ["All"] + sorted(observations["AREA_NAME"].dropna().unique()))
 
     filtered = observations.copy()
+    bind_params = {}
+    filtered_query = [
+        "SELECT area_name, crop_name, year_number, yield_hg_ha,"
+        " rainfall_mm_year, pesticide_tonnes, avg_temperature_c",
+        "FROM vw_harvest_detail",
+        "WHERE 1 = 1",
+    ]
     if crop != "All":
-        filtered = filtered[filtered["CROP_NAME"] == crop]
+        filtered_query.append("AND crop_name = :crop_name")
+        bind_params["crop_name"] = crop
     if area != "All":
-        filtered = filtered[filtered["AREA_NAME"] == area]
+        filtered_query.append("AND area_name = :area_name")
+        bind_params["area_name"] = area
+
+    filtered = fetch_all(" ".join(filtered_query), bind_params)
 
     st.subheader("Yield trend")
     trend = (

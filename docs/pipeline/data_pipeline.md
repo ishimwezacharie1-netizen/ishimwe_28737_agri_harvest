@@ -11,7 +11,7 @@
 7. **Loading and validation:** Parent tables are loaded before `HARVEST_OBSERVATION`. Final counts are 101 areas, 10 crops, 23 seasons, and 13,130 observations. The validation screenshot shows zero observations without an area, crop, or season.
 8. **Database logic:** Procedures, functions, a package, and analytic queries provide data entry and yield analysis.
 9. **Controls and audit:** Constraints, weekday/holiday triggers, and audit logging are implemented in the database. Capture runtime test results before claiming these controls passed; restricted-user access and SQL Trace/TKPROF evidence are still to be completed.
-10. **Dashboard:** `innovation/app.py` reads the Oracle view using a fixed query and applies user-selected filters in pandas. Verify the live PDB connection during the demonstration; the code alone is not evidence of a successful live demo.
+10. **Dashboard:** `innovation/app.py` reads the Oracle view using fixed bind-variable queries and applies user-selected filters safely. The live PDB connection and dashboard screenshot remain Phase VII evidence.
 
 ## Challenges
 
@@ -22,10 +22,10 @@
 
 ## Evidence Still to Capture
 
-- Final ERD and the student-created Phase I business-process diagram.
-- A successful cascade-test `PASS` result and runtime tests for PL/SQL routines.
-- Weekday/weekend/holiday results, trigger-denial audit rows, restricted-user access, and SQL Trace/TKPROF output.
-- A live Streamlit connection to the Oracle PDB, final presentation (maximum 10 slides), and published repository link.
+- Restricted application-user and SQL-injection test output.
+- SQL Trace/TKPROF output.
+- A live Streamlit connection and dashboard screenshots.
+- A final presentation (maximum 10 slides), demo evidence, and published repository link.
 
 ## Row-Count Requirement
 
