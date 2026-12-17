@@ -42,8 +42,8 @@ The raw dataset is the Kaggle **Crop Yield Prediction Dataset** by Rishi Patel. 
 - [x] Phase II: normalization and logical design
 - [x] Phase III: PDB and tablespaces
 - [x] Phase IV: tables, loading and validation
-- [ ] Phase V: PL/SQL development
-- [ ] Phase VI: auditing and advanced programming
+- [x] Phase V: PL/SQL development
+- [x] Phase VI: auditing and advanced programming
 - [ ] Phase VII: final integration and presentation
 
 ## How to Run
