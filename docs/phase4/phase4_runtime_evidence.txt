@@ -1,0 +1,33 @@
+Phase IV runtime evidence
+
+Schema: PHASE4TEST
+PDB: I_28737_ZACHARIE_AGRI_HARVEST
+
+Import result:
+LOADED_CSV_ROWS=13725
+
+Load result:
+Phase IV load complete: 13,725 staged, 9,123 facts, 4,602 missing-value issues; batch status VALIDATED.
+
+Batch:
+RW_HARVESTSTAT_001 | VALIDATED | 13725 total | 9123 loaded | 4602 rejected | 13725 staged
+
+Validation result:
+PASS: Phase IV counts and keys are valid
+(staged=13725, facts=9123, missing=4602, duplicates=0, orphans=0).
+
+Lookup counts:
+ADMIN_AREA=51
+CROP=38
+INDICATOR=3
+SEASON_YEAR=15
+SEASON=3
+ADMIN_1=16
+ADMIN_2=30
+STAGE_CROP_OBSERVATION=13725
+AGG_CROP_STATISTIC=9123
+DATA_QUALITY_ISSUE=4602
+
+Duplicate natural keys=0
+Orphan foreign-key count=0
+Missing-value issue count=4602

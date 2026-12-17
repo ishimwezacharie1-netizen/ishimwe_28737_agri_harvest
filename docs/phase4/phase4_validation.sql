@@ -140,8 +140,7 @@ UNION ALL SELECT 'ADMIN_1', COUNT(*) FROM admin_1
 UNION ALL SELECT 'ADMIN_2', COUNT(*) FROM admin_2
 UNION ALL SELECT 'STAGE_CROP_OBSERVATION', COUNT(*) FROM stage_crop_observation
 UNION ALL SELECT 'AGG_CROP_STATISTIC', COUNT(*) FROM agg_crop_statistic
-UNION ALL SELECT 'DATA_QUALITY_ISSUE', COUNT(*) FROM data_quality_issue
-ORDER BY table_name;
+UNION ALL SELECT 'DATA_QUALITY_ISSUE', COUNT(*) FROM data_quality_issue;
 
 -- Should return no rows.
 SELECT fnid, crop_id, indicator_id, season_year_id, COUNT(*) AS duplicate_count
