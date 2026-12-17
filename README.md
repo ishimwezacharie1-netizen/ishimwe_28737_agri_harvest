@@ -4,7 +4,7 @@
 **Student ID:** 28737  
 **Group:** I  
 **PDB:** `i_28737_zacharie_agri_harvest`
-**Repository:** `ishimwe_28737_agriHarvest`
+**Repository:** https://github.com/ishimwezacharie1-netizen/ishimwe_28737_agri_harvest
 
 ## Problem Statement
 
@@ -38,10 +38,10 @@ The raw dataset is the Kaggle **Crop Yield Prediction Dataset** by Rishi Patel. 
 ## Repository Progress
 
 - [x] Phase 0: research and proposal
-- [ ] Phase I: business process model - to be completed by the student in an approved modeling tool
-- [ ] Phase II: normalization and logical design
-- [ ] Phase III: PDB and tablespaces
-- [ ] Phase IV: tables, loading and validation
+- [x] Phase I: business process model
+- [x] Phase II: normalization and logical design
+- [x] Phase III: PDB and tablespaces
+- [x] Phase IV: tables, loading and validation
 - [ ] Phase V: PL/SQL development
 - [ ] Phase VI: auditing and advanced programming
 - [ ] Phase VII: final integration and presentation

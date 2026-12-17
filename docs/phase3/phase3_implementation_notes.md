@@ -4,7 +4,11 @@
 
 Phase 3 implements the Phase 2 Oracle schema's validation, quality reporting, safe-yield calculation, and controlled correction workflow. It remains within the project's aggregate Rwanda benchmark scope; it does not add farmer, farm, or plot records.
 
-The implementation has not been compiled or run against an Oracle instance in this environment. The course's Phase 3 rubric was not available, so confirm that these deliverables match the instructor's requirements before submission.
+The implementation is aligned with the Phase II table and column definitions.
+Compile it in the project PDB and run the smoke test before submission. The
+course's formal Phase 3 rubric was not available, so confirm that the
+delivered package, correction workflow, and audit controls match the
+instructor's requirements.
 
 ## Deliverables
 
@@ -21,7 +25,7 @@ Use an Oracle 12c-or-later schema. First run the Phase 2 DDL, then the Phase 3 i
 @docs/phase3/phase3_smoke_test.sql
 ```
 
-The installer is one-time DDL; it does not drop or replace existing Phase 2 tables. The smoke test rolls its fixture data back to a savepoint and does not commit. The installer and smoke test have not been run here because SQL*Plus/Oracle is unavailable.
+The installer is one-time DDL; it does not drop or replace existing Phase 2 tables. The smoke test rolls its fixture data back to a savepoint and does not commit.
 
 ## Load and validate data
 

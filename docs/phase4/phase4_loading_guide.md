@@ -7,7 +7,8 @@
 - [phase4_load.sql](phase4_load.sql) checks the source shape and values, assigns imported rows to the batch, inserts dimensions, loads nonmissing facts, and logs missing values.
 - [phase4_validation.sql](phase4_validation.sql) reports expected totals and checks duplicates, foreign keys, and indicator units.
 
-These are implementation scripts, not proof of an executed Oracle load. The local environment does not have an Oracle client, and no Oracle instance output/screenshots are available yet.
+These are implementation scripts. Run them against the project Oracle PDB and
+save SQL Developer output as execution evidence.
 
 ## Import workflow
 

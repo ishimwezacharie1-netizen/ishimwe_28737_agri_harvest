@@ -16,6 +16,7 @@ DECLARE
     v_count PLS_INTEGER;
     v_missing PLS_INTEGER;
     v_invalid PLS_INTEGER;
+    v_invalid_format PLS_INTEGER;
 BEGIN
     SELECT dataset_id
       INTO v_dataset_id
@@ -52,20 +53,25 @@ BEGIN
             'Expected 4,602 blank values; found ' || v_missing);
     END IF;
 
+    SELECT COUNT(*) INTO v_invalid_format
+      FROM stage_crop_observation s
+     WHERE s.batch_id IS NULL
+       AND TRIM(s.value_raw) IS NOT NULL
+       AND NOT REGEXP_LIKE(TRIM(s.value_raw),
+               '^[+-]?([0-9]+([.][0-9]*)?|[.][0-9]+)$');
     SELECT COUNT(*) INTO v_invalid
       FROM stage_crop_observation s
      WHERE s.batch_id IS NULL
        AND TRIM(s.value_raw) IS NOT NULL
-       AND (
-           NOT REGEXP_LIKE(TRIM(s.value_raw),
+       AND REGEXP_LIKE(TRIM(s.value_raw),
                '^[+-]?([0-9]+([.][0-9]*)?|[.][0-9]+)$')
-           OR TO_NUMBER(TRIM(s.value_raw),
+       AND TO_NUMBER(TRIM(s.value_raw),
                '999999999999999999D99999999',
-               'NLS_NUMERIC_CHARACTERS=''.,''') < 0
-       );
-    IF v_invalid != 0 THEN
+               'NLS_NUMERIC_CHARACTERS=''.,''') < 0;
+    IF v_invalid_format + v_invalid != 0 THEN
         RAISE_APPLICATION_ERROR(-20004,
-            'Nonblank rows with invalid or negative values: ' || v_invalid);
+            'Nonblank rows with invalid or negative values: '
+            || (v_invalid_format + v_invalid));
     END IF;
 
     SELECT COUNT(*) INTO v_invalid
@@ -254,7 +260,17 @@ BEGIN
                              JOIN stage_crop_observation st
                                ON st.stage_row_id = qi.stage_row_id
                             WHERE st.batch_id = v_batch_id),
-           import_status = 'LOADED'
+           import_status =
+               CASE WHEN (SELECT COUNT(*) FROM agg_crop_statistic
+                           WHERE batch_id = v_batch_id) = 0
+                    THEN 'REJECTED'
+                    WHEN (SELECT COUNT(*) FROM data_quality_issue qi
+                            JOIN stage_crop_observation st
+                              ON st.stage_row_id = qi.stage_row_id
+                           WHERE st.batch_id = v_batch_id) > 0
+                    THEN 'VALIDATED'
+                    ELSE 'LOADED'
+               END
      WHERE batch_id = v_batch_id;
 
     SELECT COUNT(*) INTO v_count

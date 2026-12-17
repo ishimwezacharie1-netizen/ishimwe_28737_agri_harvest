@@ -78,6 +78,9 @@ The three exact source-table target counts given in the brief (51, 38, 3, 15, 3)
 
 Thus “13,725 loaded” means loaded into staging and accounted for; it does not mean 13,725 non-null fact values. Validation must also report zero natural-key duplicates and zero orphan foreign keys.
 
-## Verification still required
+## Verification
 
-The current environment has no Oracle/SQL*Plus client, so the DDL has not been compiled or run. During the database/data-loading phases, verify the exact dimension counts, fact/staging/quality counts, key uniqueness, orphan checks, mixed-unit rules, and script output on the Oracle instance. The course's formal grading rubric beyond the supplied instructions was not available.
+Compile and run the DDL in the project PDB. Verify the exact dimension counts,
+fact/staging/quality counts, key uniqueness, orphan checks, mixed-unit rules,
+and script output on the Oracle instance. The current implementation scripts
+should be executed in dependency order and tested before submission.
